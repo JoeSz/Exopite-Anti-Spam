@@ -159,6 +159,8 @@ The log files are stored in `wp-content/uploads/exopite-anti-spam/logs-<random>/
 
 Since 20261210 the plugin updates from its GitHub releases (https://github.com/JoeSz/Exopite-Anti-Spam/releases): it asks GitHub at most every 48 hours (if GitHub does not answer or the repository is private, again after 24 hours) and WordPress shows a new version under Plugins > Updates (auto-updates work too). Version 20261210 has to be installed by hand once (replace the plugin folder). To check at once: `wp transient delete exopite_anti_spam_github_release --network`.
 
+Private repository: enter a GitHub token under Settings > Exopite Updates (fine-grained token, "Contents: Read-only", only the repositories of the plugins; stored encrypted, never shown again) or in wp-config.php: `define( 'EXOPITE_GITHUB_TOKEN', '...' );` (wins over the saved one). One token serves all Exopite plugins and is only sent to api.github.com. The page also shows the result of the last check per plugin. Without a token a private repository is skipped silently (next try after 24 hours).
+
 Publishing a new version (for the maintainer): raise the version in `exopite-anti-spam.php` (header and `EXOPITE_ANTI_SPAM_VERSION`) and in `README.txt`, commit and push, build the zip in the repository root with `git archive --format=zip -o exopite-anti-spam.zip HEAD exopite-anti-spam`, then create a GitHub release with the tag = the version (e.g. `20261210`) and attach `exopite-anti-spam.zip`. The release notes are shown as changelog in WordPress.
 
 ## Requirements
@@ -179,6 +181,7 @@ Tested with WordPress 7.1 and Contact Form 7 6.1.7.
 ## Changelog
 
 ### 20261210
+* New: GitHub token for private repositories (Settings > Exopite Updates or EXOPITE_GITHUB_TOKEN in wp-config.php), one token for all Exopite plugins, stored encrypted; the page shows the last check per plugin
 * New: updates from the GitHub releases (https://github.com/JoeSz/Exopite-Anti-Spam/releases): WordPress shows a new version under Plugins > Updates, auto-updates work too. GitHub is asked at most every 48 hours (to check at once: wp transient delete exopite_anti_spam_github_release --network). On by default, EXOPITE_ANTI_SPAM_UPDATE_CHECKER false in wp-config.php switches it off. Install this version by hand once
 * Remove: Plugin Update Checker 6.0 (vendor/plugin-update-checker) and update.joeszalai.org
 
