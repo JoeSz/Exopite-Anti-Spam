@@ -5,7 +5,7 @@ Tags: comments, spam
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 20261126
+Stable tag: 20261210
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,12 +123,18 @@ The plugin allows you to filter certain email addresses and domains.
 1. Upload `exopite-anti-spam` to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
+Updates: since 20261210 the plugin updates from its GitHub releases (https://github.com/JoeSz/Exopite-Anti-Spam/releases), checked at most every 48 hours. Install 20261210 by hand once (replace the plugin folder). Switch off: define( 'EXOPITE_ANTI_SPAM_UPDATE_CHECKER', false ); in wp-config.php.
+
 == Screenshots ==
 
 1. Screenshot backend
 2. Screenshot frontend
 
 == Changelog ==
+
+= 20261210 =
+* New: updates from the GitHub releases (https://github.com/JoeSz/Exopite-Anti-Spam/releases): WordPress shows a new version under Plugins > Updates, auto-updates work too. GitHub is asked at most every 48 hours (to check at once: wp transient delete exopite_anti_spam_github_release --network). On by default, EXOPITE_ANTI_SPAM_UPDATE_CHECKER false in wp-config.php switches it off. Install this version by hand once
+* Remove: Plugin Update Checker 6.0 (vendor/plugin-update-checker) and update.joeszalai.org
 
 = 20261126 =
 * Fix: bad / spam words of the built-in list that start or end with a sign never matched (e.g. "earn \$": the word boundary "\b" needs a letter next to the "$"). Words are now matched with a boundary only at an end with a letter or digit, so "url=" still finds "[url=http..." and "a href=" finds links; own words use the same rule. A broken entry added with the filter exopite_anti_spam_bad_words is skipped without a PHP warning

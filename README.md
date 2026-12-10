@@ -88,6 +88,7 @@ The log files are stored in `wp-content/uploads/exopite-anti-spam/logs-<random>/
 | Constant | Description |
 |---|---|
 | `EXOPITE_ANTI_SPAM_LOG` | Enable logging |
+| `EXOPITE_ANTI_SPAM_UPDATE_CHECKER` | `false` switches off the update check (GitHub releases, see "Updates"). On by default. |
 | `EXOPITE_ANTI_SPAM_UNINSTALL_DELETE_ALL` | Remove also the settings (blacklist, encryption key, form settings) on uninstall. By default only the token table and the logs are removed. |
 
 ### Filters
@@ -154,6 +155,12 @@ The log files are stored in `wp-content/uploads/exopite-anti-spam/logs-<random>/
 2. Activate the plugin through the 'Plugins' menu in WordPress (Contact Form 7 must be active)
 3. Set the anti spam features of each form in the "Anti Spam" tab of the form editor
 
+## Updates
+
+Since 20261210 the plugin updates from its GitHub releases (https://github.com/JoeSz/Exopite-Anti-Spam/releases): it asks GitHub at most every 48 hours (if GitHub does not answer, again after 1 hour) and WordPress shows a new version under Plugins > Updates (auto-updates work too). Version 20261210 has to be installed by hand once (replace the plugin folder). To check at once: `wp transient delete exopite_anti_spam_github_release --network`.
+
+Publishing a new version (for the maintainer): raise the version in `exopite-anti-spam.php` (header and `EXOPITE_ANTI_SPAM_VERSION`) and in `README.txt`, commit and push, build the zip in the repository root with `git archive --format=zip -o exopite-anti-spam.zip HEAD exopite-anti-spam`, then create a GitHub release with the tag = the version (e.g. `20261210`) and attach `exopite-anti-spam.zip`. The release notes are shown as changelog in WordPress.
+
 ## Requirements
 
 Server
@@ -170,6 +177,12 @@ Tested with WordPress 7.1 and Contact Form 7 6.1.7.
 * JavaScript is required for the AJAX loading and the acceptance check
 
 ## Changelog
+
+### 20261210
+* New: updates from the GitHub releases (https://github.com/JoeSz/Exopite-Anti-Spam/releases): WordPress shows a new version under Plugins > Updates, auto-updates work too. GitHub is asked at most every 48 hours (to check at once: wp transient delete exopite_anti_spam_github_release --network). On by default, EXOPITE_ANTI_SPAM_UPDATE_CHECKER false in wp-config.php switches it off. Install this version by hand once
+* Remove: Plugin Update Checker 6.0 (vendor/plugin-update-checker) and update.joeszalai.org
+
+The versions 20261006 to 20261126 are listed in exopite-anti-spam/README.txt.
 
 ### 20261002
 * New: Contact Form 7 is a required plugin ("Requires Plugins" header, WordPress 6.5+): Anti Spam can only be activated if CF7 is active, CF7 can not be deactivated while Anti Spam is active
