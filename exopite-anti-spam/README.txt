@@ -5,7 +5,7 @@ Tags: comments, spam
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 7.0
-Stable tag: 20261210
+Stable tag: 20261218
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,9 @@ Creating the token on GitHub (needed only while the repository is private):
 2. Screenshot frontend
 
 == Changelog ==
+
+= 20261218 =
+* Change: quieter GitHub token notice: one short line in the plugin row (details in the tooltip), the warning shows only on the plugin list and the update page
 
 = 20261210 =
 * New: GitHub token for private repositories (Settings > Exopite Updates or EXOPITE_GITHUB_TOKEN in wp-config.php), one token per plugin (pencil on the plugin list), stored encrypted; notice if a token is missing or does not work
